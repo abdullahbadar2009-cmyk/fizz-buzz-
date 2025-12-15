@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+            height: 100%;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow-y: hidden;
+            font-family: 'poppins';
+            background:  #0F172A ;
+            color: #E5E7EB;
+        }
+        input{
+            padding: 10px;
+            border-radius: 15px;
+            border: 2px solid  #0F172A;
+            font-family: 'poppins';
+            font-weight: bolder;
+            outline: none;
+            margin: 10px;
+            transition: all 0.3s;
+        }
+        input:focus{
+            border: 2px solid  #68c9d6;
+        }
+        .parent{
+            padding: 20px;
+            text-align: center;
+            background: #1E293B;
+            border-radius: 20px;
+            box-shadow: 0px 10px 30px  #00000091 ;
+        }
+        .btn{
+            padding: 7px;
+            border-radius: 12px;
+            width: 50%;
+            border: none;
+            font-family: 'poppins';
+            font-weight: bolder;
+            background: #F87171 ;
+            transition: all 0.3s ;
+        }
+        .btn:hover{
+            background-color: #f87171af ;
+            box-shadow: 0px 15px 30px #F87171 ;
+            transform: translateY(-2px);
+        }
+        .btn:active{
+            transform: translateY(0px);
+            box-shadow: none;
+        }
+        p{
+            padding: 6px;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="parent">
+        <h2>Fizz buzz</h2>
+        <input id="content" placeholder="Enter a number" type="number"><br>
+        <p class="para" id="output"></p>
+        <button class="btn" id="gen">Check</button>
+    </div>
+</body>
+<script>
+    let content=document.getElementById("content")
+    let output=document.getElementById("output")
+    let gen=document.getElementById("gen")
+
+    gen.addEventListener("click",()=>{
+        let num=Number(content.value)
+        if(content.value===""){
+            alert("plz enter a number")
+            return
+        }
+        if(num %3===0 && num%5===0){
+            output.textContent="fizz buzz"
+        }
+        else if(num %3===0){
+            output.textContent="Fizz"
+        }
+        else if(num %5===0){
+            output.textContent="Buzz"
+        }
+        else{
+              output.textContent = "Not divisible by 3 or 5";
+        }
+
+        content.value=""
+    })
+</script>
+</html>
